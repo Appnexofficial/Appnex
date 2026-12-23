@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://samanehtavasolian.github.io/Appnex/sitemap.xml
+Sitemap: https://appnexofficial.github.io/Appnex/sitemap.xml
