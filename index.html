@@ -3,63 +3,742 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Appnex (اپ‌نکس) | دانلود رایگان PDF Pro و ابزارهای کاربردی</title>
-  <meta name="description" content="Appnex (اپ‌نکس) مرجع ابزارها و نرم‌افزارهای کاربردی؛ دانلود رایگان PDF Pro و دسترسی به نسخه‌های حرفه‌ای برای سرعت بخشیدن به کارها." />
-  <meta name="robots" content="index, follow" />
-  <meta property="og:title" content="Appnex (اپ‌نکس) — ابزارها و نرم‌افزارهای کاربردی" />
-  <meta property="og:description" content="اولین ابزار رایگان ما PDF Pro را همین حالا دانلود کنید و منتظر نسخه‌های حرفه‌ای بعدی باشید." />
-  <meta property="og:type" content="website" />
+  <title>Appnex | اپ‌نکس — مرجع ابزارها و نرم‌افزارهای کاربردی</title>
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "PDF Pro",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Windows",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "IRR"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Appnex"
-    }
-  }
-  </script>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --free: #10b981;
-      --free-bg: rgba(16, 185, 129, 0.14);
-      --paid: #f59e0b;
-      --paid-bg: rgba(245, 158, 11, 0.14);
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --teal: #0d9488;
+      --grad-brand: linear-gradient(135deg, #2563eb 0%, #0d9488 55%, #10b981 100%);
+      --grad-soft: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(16, 185, 129, 0.10) 100%);
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.04);
+      --shadow-glow: 0 24px 60px rgba(13, 148, 136, 0.16);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.7; min-height: 100 vh; display: flex; flex-direction: column; }
-    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-    header { border-bottom: 1px solid var(--border); background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 50; }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
-    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 1.35rem; }
-    .logo-badge { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #3b82f6, #10b981); display: grid; place-items: center; font-size: 1.1rem; font-weight: 900; color: #fff; }
-    .nav-links { display: flex; gap: 24px; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
-    .nav-links a:hover { color: var(--text); }
-    .hero { text-align: center; padding: 72px 20px 48px; }
-    .hero-tag { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(59, 130, 246, 0.14); color: #60a5fa; font-size: 0.85rem; margin-bottom: 18px; border: 1px solid rgba(59, 130, 246, 0.28); }
-    .hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 800; line-height: 1.3; margin-bottom: 16px; }
-    .hero p { color: var(--muted); max-width: 600px; margin: 0 auto 30px; font-size: 1.05rem; }
-    .filters { display: flex; justify-content: center; gap: 10px; margin: 16px 0 36px; flex-wrap: wrap; }
-    .filter-btn { padding: 9px 20px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer; font-size: 0.92rem; }
-    .filter-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 24px; margin-bottom: 72px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
-    .app-icon { width: 48px; height: 48px; border-radius: 12px; background: rgba(59, 130, 246,
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 90% 8%, rgba(16, 185, 129, 0.14), transparent 36%),
+        radial-gradient(circle at 12% 18%, rgba(37, 99, 235, 0.12), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(13, 148, 136, 0.08), transparent 40%);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 900;
+      font-size: 1.4rem;
+      letter-spacing: -0.01em;
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: var(--grad-brand);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 900;
+      box-shadow: 0 10px 22px rgba(13, 148, 136, 0.28);
+    }
+
+    .logo small {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-right: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--emerald-dark);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ecfdf5, #eff6ff);
+      color: var(--emerald-dark);
+      border: 1px solid #a7f3d0;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); }
+      50% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0.08); }
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 52px;
+      align-items: center;
+      padding: 76px 22px 68px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--grad-soft);
+      color: var(--teal);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+      font-weight: 900;
+      line-height: 1.32;
+      margin-bottom: 20px;
+      color: #0f172a;
+    }
+
+    .hero h1 .brand-grad {
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 540px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 13px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.22s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--grad-brand);
+      color: #fff;
+      box-shadow: 0 12px 26px rgba(13, 148, 136, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(13, 148, 136, 0.36);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--emerald);
+      color: var(--emerald-dark);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      padding-top: 22px;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 900;
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Visual Dashboard Preview */
+    .preview-wrap {
+      position: relative;
+    }
+
+    .preview-glow {
+      position: absolute;
+      inset: -14px;
+      background: var(--grad-brand);
+      opacity: 0.14;
+      filter: blur(28px);
+      border-radius: 32px;
+      z-index: 0;
+    }
+
+    .preview-card {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow-glow);
+      border-radius: 26px;
+      padding: 26px;
+    }
+
+    .preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .preview-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .preview-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .preview-item:hover {
+      transform: translateX(-4px);
+      border-color: #6ee7b7;
+      background: #ffffff;
+    }
+
+    .preview-item:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .preview-item-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .preview-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+    }
+
+    .preview-item h4 {
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .preview-item small {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .mini-badge {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .preview-banner {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--grad-brand);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Sections */
+    section.block {
+      padding: 58px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 42px;
+    }
+
+    .section-pill {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: var(--emerald-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      border: 1px solid #a7f3d0;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.55rem, 3.2vw, 2.2rem);
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 30px 26px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 4px;
+      background: var(--grad-brand);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #6ee7b7;
+      box-shadow: 0 18px 38px rgba(13, 148, 136, 0.10);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.55rem;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      font-size: 1.16rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Roadmap */
+    .roadmap-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 40px 30px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+      margin-top: 26px;
+    }
+
+    .step {
+      padding: 22px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      border: 1px solid var(--border);
+    }
+
+    .step.active {
+      border-color: #6ee7b7;
+      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%);
+    }
+
+    .step-num {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .step h4 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .step p {
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    footer .brand-text {
+      font-weight: 800;
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 48px 20px;
+        text-align: center;
+      }
+      .hero p {
+        margin: 0 auto 28px;
+      }
+      .hero-actions, .hero-stats {
+        justify-content: center;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-badge">A</span>
+        <span>Appnex <small>اپ‌نکس</small></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">ویژگی‌ها</a>
+        <a href="#categories">دسته‌بندی‌ها</a>
+        <a href="#roadmap">مسیر انتشار</a>
+      </nav>
+      <span class="status-pill">
+        <span class="status-dot"></span>
+        سایت فعال است
+      </span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="hero-tag">✨ نسل جدید مرجع ابزارهای کاربردی</span>
+        <h1>ابزارهای هوشمند و سریع برای کارهای روزمره با <span class="brand-grad">Appnex</span></h1>
+        <p>
+          پلتفرم <strong>اپ‌نکس</strong> با هدف ارائه نرم‌افزارهای سبک، مدرن و بدون تبلیغات مزاحم راه‌اندازی شده است. به زودی لیست کامل نسخه‌های رایگان و حرفه‌ای در همین صفحه منتشر می‌شود.
+        </p>
+        <div class="hero-actions">
+          <a href="#features" class="btn btn-primary">مشاهده ویژگی‌ها</a>
+          <a href="#roadmap" class="btn btn-secondary">برنامه انتشار</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>۱۰۰٪ رایگان و حرفه‌ای</strong>
+            <span>انتخاب شفاف ابزارها</span>
+          </div>
+          <div class="stat">
+            <strong>بدون تبلیغات</strong>
+            <span>تجربه کاربری تمیز و سریع</span>
+          </div>
+          <div class="stat">
+            <strong>آپدیت منظم</strong>
+            <span>پشتیبانی و نسخه‌های جدید</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-wrap">
+        <div class="preview-glow"></div>
+        <div class="preview-card">
+          <div class="preview-top">
+            <span class="preview-title">🚀 پیش‌نمایش مجموعه Appnex</span>
+            <div class="window-dots">
+              <span style="background:#ef4444;"></span>
+              <span style="background:#f59e0b;"></span>
+              <span style="background:#10b981;"></span>
+            </div>
+          </div>
+          <div class="preview-item">
+            <div class="preview-item-info">
+              <div class="preview-icon" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5);">📄</div>
+              <div>
+                <h4>ابزارهای مدیریت فایل و PDF</h4>
+                <small>سریع، سبک و آفلاین</small>
+              </div>
+            </div>
+            <span class="mini-badge" style="background:#ecfdf5; color:#059669; border:1px solid #a7f3d0;">به‌زودی</span>
+          </div>
+          <div class="preview-item">
+            <div class="preview-item-info">
+              <div class="preview-icon" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);">📊</div>
+              <div>
+                <h4>نرم‌افزارهای فروش و بهره‌وری</h4>
+                <small>ویژه تیم‌ها و کسب‌وکارها</small>
+              </div>
+            </div>
+            <span class="mini-badge" style="background:#eff6ff; color:#2563eb; border:1px solid #bfdbfe;">در حال توسعه</span>
+          </div>
+          <div class="preview-item">
+            <div class="preview-item-info">
+              <div class="preview-icon" style="background:linear-gradient(135deg,#f0fdfa,#ccfbf1);">⚡</div>
+              <div>
+                <h4>نسخه‌های رایگان و حرفه‌ای</h4>
+                <small>آپدیت‌های منظم و مستقیم</small>
+              </div>
+            </div>
+            <span class="mini-badge" style="background:#f0fdfa; color:#0d9488; border:1px solid #99f6e4;">آماده‌سازی</span>
+          </div>
+          <div class="preview-banner">
+            <span>نسخه جدید به زودی در همین صفحه</span>
+            <span>Appnex v1.0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="block">
+      <div class="section-head">
+        <span class="section-pill">مزیت‌های اپ‌نکس</span>
+        <h2>چرا Appnex (اپ‌نکس)؟</h2>
+        <p>تمرکز ما روی سادگی، سرعت اجرا و طراحی مرتب برای صرفه‌جویی در زمان شماست.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon" style="background:linear-gradient(135deg,#eff6ff,#ecfdf5);">⚡</div>
+          <h3>اجرای سریع و سبک</h3>
+          <p>ابزارها طوری طراحی شده‌اند که بدون اشغال منابع سیستم و با کمترین حجم روی ویندوز و وب اجرا شوند.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5);">🛡️</div>
+          <h3>تمیز و بدون تبلیغات</h3>
+          <p>بدون پنجره‌های مزاحم یا لینک‌های گیج‌کننده؛ همه ابزارها با توضیحات شفاف در یک صفحه منظم قرار می‌گیرند.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);">🔄</div>
+          <h3>به‌روزرسانی مستمر</h3>
+          <p>هر ابزار به صورت منظم بهبود داده می‌شود و نسخه‌های جدید در همین وب‌سایت در دسترس قرار می‌گیرند.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="categories" class="block">
+      <div class="section-head">
+        <span class="section-pill">بخش‌های سایت</span>
+        <h2>دسته‌بندی‌های اصلی</h2>
+        <p>ساختار سایت آماده است و به زودی هر کدام از این بخش‌ها با ابزارهای واقعی تکمیل می‌شوند.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon" style="background:linear-gradient(135deg,#f0fdfa,#ccfbf1);">🧰</div>
+          <h3>ابزارهای کاربردی</h3>
+          <p>نرم‌افزارهای کمکی روزمره برای مدیریت اسناد، فایل‌ها و خودکارسازی کارهای تکراری.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);">💼</div>
+          <h3>راهکارهای کسب‌وکار</h3>
+          <p>ابزارهای حرفه‌ای برای مدیریت فروش، مشتریان و گزارش‌دهی سریع سازمانی.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5);">🚀</div>
+          <h3>نسخه‌های ویژه و Pro</h3>
+          <p>پکیج‌های پیشرفته همراه با امکانات اختصاصی و پشتیبانی مستقیم.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap" class="block" style="padding-bottom:76px;">
+      <div class="roadmap-box">
+        <div class="section-head" style="margin-bottom:10px;">
+          <span class="section-pill">نقشه راه</span>
+          <h2>مسیر راه‌اندازی</h2>
+          <p>مراحل تکمیل و انتشار ابزارها روی سایت رسمی اپ‌نکس</p>
+        </div>
+        <div class="steps">
+          <div class="step active">
+            <span class="step-num" style="background:#d1fae5; color:#047857;">مرحله ۱ — انجام شد</span>
+            <h4>راه‌اندازی وب‌سایت</h4>
+            <p>صفحه رسمی Appnex با طراحی مدرن و واکنش‌گرا در دسترس قرار گرفت.</p>
+          </div>
+          <div class="step">
+            <span class="step-num" style="background:#dbeafe; color:#1d4ed8;">مرحله ۲ — به زودی</span>
+            <h4>انتشار اولین ابزارها</h4>
+            <p>اضافه شدن کارت دانلود مستقیم اولین نرم‌افزارهای رایگان و کاربردی.</p>
+          </div>
+          <div class="step">
+            <span class="step-num" style="background:#ccfbf1; color:#0f766e;">مرحله ۳ — آینده نزدیک</span>
+            <h4>پشتیبانی و نسخه‌های Pro</h4>
+            <p>فعال‌سازی راه‌های ارتباطی مستقیم و عرضه نسخه‌های حرفه‌ای.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 <span class="brand-text">Appnex (اپ‌نکس)</span> — تمامی حقوق محفوظ است.</p>
+    </div>
+  </footer>
+</body>
+</html>
